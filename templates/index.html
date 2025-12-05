@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema SAC - Rios del Desierto SAS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        header h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 2.5em;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(72, 187, 120, 0.4);
+        }
+
+        .btn-warning {
+            background: #ed8936;
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+
+        .btn-warning:hover {
+            background: #dd6b20;
+        }
+
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 0.85em;
+        }
+
+        .results {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .client-info {
+            background: white;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 15px;
+            border-radius: 3px;
+        }
+
+        .client-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .info-field {
+            color: #555;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.9em;
+        }
+
+        .purchases-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        .purchases-table thead {
+            background: #667eea;
+            color: white;
+        }
+
+        .purchases-table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .purchases-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .purchases-table tbody tr:hover {
+            background: #f0f0f0;
+        }
+
+        .total-purchases {
+            background: #e6f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .total-purchases strong {
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .vip-section {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        }
+
+        .vip-section h2 {
+            color: #d97706;
+            border-bottom-color: #d97706;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .alert-error {
+            background: #fee;
+            color: #c33;
+            border-left: 4px solid #c33;
+        }
+
+        .alert-success {
+            background: #efe;
+            color: #3c3;
+            border-left: 4px solid #3c3;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            margin-top: 15px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .info-row {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Sistema SAC</h1>
+            <p>Rios del Desierto SAS - Gestión de Clientes</p>
+        </header>
+
+        <div class="main-content">
+            <!-- SECCIÓN: Búsqueda de Cliente -->
+            <div class="card">
+                <h2>🔍 Buscar Cliente</h2>
+                
+                <form id="searchForm">
+                    <div class="form-group">
+                        <label for="docType">Tipo de Documento</label>
+                        <select id="docType" required>
+                            <option value="">Selecciona un tipo...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="docNumber">Número de Documento</label>
+                        <input type="text" id="docNumber" placeholder="Ej: 1032456789" required>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn-primary">🔎 Buscar</button>
+                    </div>
+
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>Buscando cliente...</p>
+                    </div>
+                </form>
+
+                <div id="searchAlert"></div>
+            </div>
+
+            <!-- SECCIÓN: Reportes -->
+            <div class="card">
+                <h2>📊 Reportes</h2>
+                <p style="color: #666; margin-bottom: 20px;">Genera reportes de clientes VIP con compras mayores a $5.000.000 en el último mes.</p>
+                
+                <div class="form-group">
+                    <button type="button" class="btn-success" id="vipBtn" style="width: 100%;">
+                        ⭐ Generar Reporte VIP
+                    </button>
+                </div>
+
+                <div style="background: #fff3cd; padding: 15px; border-radius: 5px; border-left: 4px solid #ffc107;">
+                    <strong>ℹ️ Información:</strong>
+                    <p style="margin-top: 8px; color: #856404; font-size: 0.9em;">
+                        El reporte incluye clientes con compras superiores a <strong>$5.000.000</strong> en los últimos <strong>30 días</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: Resultados -->
+            <div class="card results" id="resultsCard">
+                <h2>📋 Información del Cliente</h2>
+                
+                <div id="clientDetails"></div>
+
+                <div class="export-buttons" id="exportButtons" style="display: none;">
+                    <button class="btn-warning btn-sm" onclick="exportarCliente('csv')">📥 CSV</button>
+                    <button class="btn-warning btn-sm" onclick="exportarCliente('txt')">📥 TXT</button>
+                    <button class="btn-warning btn-sm" onclick="exportarCliente('excel')">📥 Excel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== VARIABLES GLOBALES ====================
+        let clienteActual = null;
+
+        // ==================== INICIALIZACIÓN ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarTiposDocumento();
+            document.getElementById('searchForm').addEventListener('submit', buscarCliente);
+            document.getElementById('vipBtn').addEventListener('click', generarReporteVIP);
+        });
+
+        // ==================== FUNCIONES PRINCIPALES ====================
+
+        /**
+         * Carga los tipos de documento disponibles
+         */
+        async function cargarTiposDocumento() {
+            try {
+                const response = await fetch('/api/tipos-documento');
+                const tipos = await response.json();
+                
+                const select = document.getElementById('docType');
+                tipos.forEach(tipo => {
+                    const option = document.createElement('option');
+                    option.value = tipo.nombre;
+                    option.textContent = tipo.nombre;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                mostrarAlerta('Error al cargar tipos de documento', 'error');
+            }
+        }
+
+        /**
+         * Busca un cliente por número de documento
+         */
+        async function buscarCliente(e) {
+            e.preventDefault();
+            
+            const docNumber = document.getElementById('docNumber').value.trim();
+            
+            if (!docNumber) {
+                mostrarAlerta('Por favor ingresa un número de documento', 'error');
+                return;
+            }
+
+            mostrarCarga(true);
+            
+            try {
+                const response = await fetch('/api/buscar-cliente', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ numero_documento: docNumber })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    mostrarAlerta(error.error || 'Cliente no encontrado', 'error');
+                    mostrarCarga(false);
+                    return;
+                }
+
+                clienteActual = await response.json();
+                mostrarResultados(clienteActual);
+                mostrarAlerta('✅ Cliente encontrado correctamente', 'success');
+            } catch (error) {
+                mostrarAlerta('Error en la búsqueda: ' + error.message, 'error');
+            } finally {
+                mostrarCarga(false);
+            }
+        }
+
+        /**
+         * Muestra los resultados en la interfaz
+         */
+        function mostrarResultados(cliente) {
+            const clientDetails = document.getElementById('clientDetails');
+            
+            let comprasHTML = '<table class="purchases-table"><thead><tr><th>Fecha</th><th>Monto</th><th>Descripción</th></tr></thead><tbody>';
+            
+            cliente.compras.forEach(compra => {
+                const fecha = new Date(compra.fecha_compra).toLocaleDateString('es-CO');
+                const monto = new Intl.NumberFormat('es-CO', {
+                    style: 'currency',
+                    currency: 'COP',
+                    minimumFractionDigits: 0
+                }).format(compra.monto);
+                
+                comprasHTML += `<tr><td>${fecha}</td><td>${monto}</td><td>${compra.descripcion}</td></tr>`;
+            });
+            
+            comprasHTML += '</tbody></table>';
+
+            const totalCompras = new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: 'COP',
+                minimumFractionDigits: 0
+            }).format(cliente.total_compras);
+
+            clientDetails.innerHTML = `
+                <div class="client-info">
+                    <h3>👤 ${cliente.nombre} ${cliente.apellido}</h3>
+                    <div class="info-row">
+                        <div class="info-field">
+                            <div class="info-label">Tipo Documento</div>
+                            <div>${cliente.tipo_documento}</div>
+                        </div>
+                        <div class="info-field">
+                            <div class="info-label">Número</div>
+                            <div>${cliente.numero_documento}</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-field">
+                            <div class="info-label">Correo</div>
+                            <div>${cliente.correo || 'N/A'}</div>
+                        </div>
+                        <div class="info-field">
+                            <div class="info-label">Teléfono</div>
+                            <div>${cliente.telefono || 'N/A'}</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-field">
+                            <div class="info-label">Ciudad</div>
+                            <div>${cliente.ciudad || 'N/A'}</div>
+                        </div>
+                        <div class="info-field">
+                            <div class="info-label">Estado</div>
+                            <div>${cliente.estado}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h3 style="color: #2c3e50; margin-bottom: 15px;">🛍️ Historial de Compras</h3>
+                    ${comprasHTML}
+                </div>
+
+                <div class="total-purchases">
+                    <strong>Total de Compras: ${totalCompras}</strong>
+                </div>
+            `;
+
+            document.getElementById('exportButtons').style.display = 'flex';
+            document.getElementById('resultsCard').classList.add('active');
+        }
+
+        /**
+         * Exporta la información del cliente
+         */
+        function exportarCliente(formato) {
+            if (!clienteActual) return;
+            
+            const link = document.createElement('a');
+            link.href = `/api/exportar/${formato}/${clienteActual.id}`;
+            link.click();
+        }
+
+        /**
+         * Genera el reporte de clientes VIP
+         */
+        async function generarReporteVIP() {
+            try {
+                const link = document.createElement('a');
+                link.href = '/api/reporte-vip';
+                link.click();
+                mostrarAlerta('✅ Reporte VIP descargado', 'success');
+            } catch (error) {
+                mostrarAlerta('Error al generar reporte: ' + error.message, 'error');
+            }
+        }
+
+        /**
+         * Muestra/oculta el indicador de carga
+         */
+        function mostrarCarga(mostrar) {
+            document.getElementById('loading').style.display = mostrar ? 'block' : 'none';
+        }
+
+        /**
+         * Muestra mensajes de alerta
+         */
+        function mostrarAlerta(mensaje, tipo = 'error') {
+            const alert = document.getElementById('searchAlert');
+            alert.className = `alert alert-${tipo}`;
+            alert.textContent = mensaje;
+            alert.style.display = 'block';
+            
+            if (tipo === 'success') {
+                setTimeout(() => {
+                    alert.style.display = 'none';
+                }, 4000);
+            }
+        }
+    </script>
+</body>
+</html>
